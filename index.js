@@ -1,4 +1,4 @@
-// Dreamisle Link：本地 WebSocket 联动桥接插件
+// Dreamisle Linker：本地 WebSocket 联动桥接插件
 // 向 Minecraft (Dreamisle Jukebox) 等本机客户端实时同步曲目、封面、逐字歌词并接收播放控制指令。
 import { definePlugin } from 'dreamisle-plugin-sdk';
 import { createLocalWsServer } from './ws-server.js';
@@ -267,10 +267,10 @@ async function restartServer(nextConfig) {
   try {
     await srv.start();
     wsServer = srv;
-    ctx?.logger.info(`Dreamisle Link listening on ws://127.0.0.1:${port}/ws`);
+    ctx?.logger.info(`Dreamisle Linker listening on ws://127.0.0.1:${port}/ws`);
   } catch (err) {
     ctx?.logger.error(`Failed to listen on 127.0.0.1:${port}: ${err?.message || err}`);
-    await ctx?.ui?.toast?.(`Dreamisle Link 端口 ${port} 启动失败：${err?.message || err}`).catch(() => {});
+    await ctx?.ui?.toast?.(`Dreamisle Linker 端口 ${port} 启动失败：${err?.message || err}`).catch(() => {});
   }
 }
 
@@ -285,7 +285,7 @@ export default definePlugin({
       .setCommands([
         {
           id: 'link-status',
-          label: '查看 Dreamisle Link 连接状态',
+          label: '查看 Dreamisle Linker 连接状态',
           description: '显示本地 WebSocket 服务端口与当前已连接客户端数量',
         },
       ])
@@ -385,8 +385,8 @@ export default definePlugin({
       if (commandId === 'link-status') {
         const count = wsServer ? wsServer.clientCount() : 0;
         const msg = wsServer
-          ? `Dreamisle Link 运行中 (127.0.0.1:${activeConfig.port}) · 已连接 ${count} 个客户端`
-          : `Dreamisle Link 未在监听（请检查端口 ${activeConfig.port} 是否被占用）`;
+          ? `Dreamisle Linker 运行中 (127.0.0.1:${activeConfig.port}) · 已连接 ${count} 个客户端`
+          : `Dreamisle Linker 未在监听（请检查端口 ${activeConfig.port} 是否被占用）`;
         await ctx?.ui?.toast?.(msg);
       }
     },

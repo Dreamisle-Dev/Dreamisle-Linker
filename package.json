@@ -1,7 +1,9 @@
 {
-  "name": "dreamisle-link",
+  "name": "dreamisle-linker",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "author": "Dreamisle-Dev",
   "description": "Local WebSocket bridge plugin for Dreamisle (Minecraft Fabric Mod & external HUDs)"
 }
