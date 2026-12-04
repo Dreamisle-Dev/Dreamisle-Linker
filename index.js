@@ -97,13 +97,18 @@ async function refreshStateFromHost({ includeCoverAndLyric = false } = {}) {
   try {
     const st = await ctx.player.getState();
     if (st && typeof st === 'object') {
+      const track = normalizeTrack(st.track);
+      const rawDurationMs =
+        Number.isFinite(st.durationSec) && st.durationSec > 0
+          ? Math.round(st.durationSec * 1000)
+          : track?.durationMs || 0;
       cachedState = {
         playing: Boolean(st.playing),
         currentTimeMs: Number.isFinite(st.currentTimeSec) ? Math.round(st.currentTimeSec * 1000) : 0,
-        durationMs: Number.isFinite(st.durationSec) ? Math.round(st.durationSec * 1000) : 0,
+        durationMs: rawDurationMs,
         volume: Number.isFinite(st.volume) ? st.volume : 1,
         playMode: PLAY_MODES.has(st.playMode) ? st.playMode : 'loop',
-        track: normalizeTrack(st.track),
+        track,
       };
     }
   } catch (err) {
