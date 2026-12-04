@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "dreamisle-link",
+  "name": "Dreamisle Link",
+  "version": "1.0.0",
+  "author": "HuanMeng-official",
+  "description": "本地 WebSocket 联动桥接插件：向 Minecraft (Dreamisle Jukebox) 等本机客户端实时同步曲目、封面、逐字歌词，并接收播放控制指令。",
+  "entry": "index.js",
+  "capabilities": ["lifecycle", "player-controller", "ui-extension"],
+  "permissions": {
+    "network": [],
+    "allowLocalNetwork": true,
+    "playerRead": true,
+    "playerControl": true,
+    "ui": true
+  },
+  "configSchema": [
+    {
+      "key": "port",
+      "type": "number",
+      "label": "本地监听端口",
+      "description": "仅监听 127.0.0.1 回环地址，修改后会自动重启本地桥接服务。",
+      "default": 23761,
+      "min": 1024,
+      "max": 65535
+    },
+    {
+      "key": "token",
+      "type": "string",
+      "label": "访问令牌（可选）",
+      "description": "留空时允许本机非浏览器客户端直接连接；填写后客户端需携带相同令牌。",
+      "placeholder": "留空默认不校验"
+    },
+    {
+      "key": "sendCover",
+      "type": "boolean",
+      "label": "同步专辑封面缩略图",
+      "description": "向已连接客户端推送 96×96 PNG 封面，供游戏内唱片与面板展示。",
+      "default": true
+    }
+  ]
+}
