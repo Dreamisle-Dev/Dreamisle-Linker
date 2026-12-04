@@ -1,4 +1,4 @@
-# Dreamisle Linkerer
+# Dreamisle Linker
 
 **Dreamisle Linker** 是 [Dreamisle](https://github.com/Dreamisle-Dev/Dreamisle-electron) 的本地 WebSocket 联动桥接插件，用于在零外部依赖的前提下，将播放状态、当前曲目、逐字歌词与专辑封面实时同步至本机客户端（如 Minecraft Fabric Mod **Dreamisle Jukebox**、直播挂件、外部 HUD 或自定义控制器），并接收双向播放控制指令。
 

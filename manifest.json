@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "id": "dreamisle-link",
-  "name": "Dreamisle Linkerererer",
+  "name": "Dreamisle Linker",
   "version": "1.0.0",
-  "author": "HuanMeng-official",
+  "author": "Dreamisle-Dev",
   "description": "本地 WebSocket 联动桥接插件：向 Minecraft (Dreamisle Jukebox) 等本机客户端实时同步曲目、封面、逐字歌词，并接收播放控制指令。",
   "entry": "index.js",
   "capabilities": ["lifecycle", "player-controller", "ui-extension"],
